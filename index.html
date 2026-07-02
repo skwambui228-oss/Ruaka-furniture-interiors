@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Ruaka Furniture | Handcrafted & Custom Interiors</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #2c3e50; background: #fafafa; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    
+    .top-bar { background: #1e293b; color: #f1f5f9; padding: 10px 0; font-size: 0.85rem; }
+    .top-bar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center; }
+    
+    .navbar { background: #ffffff; box-shadow: 0 2px 15px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+    .nav-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .logo h1 { font-family: 'Playfair Display', serif; color: #1e293b; font-size: 1.8rem; line-height: 1.2; }
+    .logo span { color: #c8963e; }
+    .logo p { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 2px; }
+    .nav-menu { display: flex; list-style: none; gap: 15px; flex-wrap: wrap; align-items: center; }
+    .nav-menu a { text-decoration: none; color: #475569; font-weight: 500; font-size: 0.85rem; transition: 0.2s; }
+    .nav-menu a:hover { color: #c8963e; }
+    .phone-btn { background: #c8963e; color: #ffffff !important; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; white-space: nowrap; }
+    
+    .hero { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/4846455/pexels-photo-4846455.jpeg?auto=compress&cs=tinysrgb&w=1920'); background-size: cover; background-position: center; color: #ffffff; text-align: center; padding: 120px 20px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 20px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto; }
+    .btn { display: inline-block; background: #c8963e; color: #ffffff; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; margin: 10px; transition: all 0.3s; border: none; cursor: pointer; }
+    .btn:hover { background: #b8862d; transform: translateY(-3px); }
+    .btn-whatsapp { background: #25D366; }
+    .btn-whatsapp:hover { background: #128C7E; }
+    
+    .section-padding { padding: 70px 20px; }
+    h2 { text-align: center; font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #1e293b; margin-bottom: 10px; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 40px; font-size: 1.1rem; }
+    
+    .about { background: #f1f5f9; text-align: center; }
+    .about p { max-width: 800px; margin: 0 auto 20px; font-size: 1.1rem; color: #475569; }
+    .stats { display: flex; justify-content: center; gap: 50px; margin-top: 30px; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; color: #c8963e; display: block; font-family: 'Playfair Display', serif; }
+    .stat-label { color: #64748b; font-size: 0.9rem; }
+    
+    .category-section { margin-bottom: 30px; }
+    .category-section:nth-child(even) { background: #f8fafc; padding: 60px 20px; }
+    .category-section:nth-child(odd) { background: #ffffff; padding: 60px 20px; }
+    .category-header { text-align: center; margin-bottom: 35px; }
+    .category-header i { font-size: 2.5rem; color: #c8963e; margin-bottom: 10px; display: block; }
+    .category-header h2 { font-size: 1.8rem; }
+    .category-header p { color: #64748b; margin-top: 5px; }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+    .product-card { background: #ffffff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); transition: transform 0.3s; display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+    
+    /* NEW: Image container for hover effect */
+    .product-image-container {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .product-card img { 
+      width: 100%; 
+      height: 200px; 
+      object-fit: cover; 
+      display: block; 
+      transition: transform 0.4s ease; 
+    }
+    
+    /* HOVER POP-OUT EFFECT */
+    .product-image-container:hover img {
+      transform: scale(1.2);
+    }
+    
+    /* Optional: Add a subtle overlay on hover */
+    .product-image-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0);
+      transition: background 0.3s ease;
+    }
+    
+    .product-image-container:hover::after {
+      background: rgba(0,0,0,0.08);
+    }
+    
+    .product-details { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .product-details h3 { color: #1e293b; margin-bottom: 8px; font-size: 1.1rem; }
+    .product-details .description { color: #475569; font-size: 0.9rem; margin-bottom: 12px; line-height: 1.5; flex: 1; }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag { background: #f1f5f9; color: #1e293b; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 500; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #e2e8f0; margin-top: auto; }
+    .material { font-size: 0.8rem; color: #c8963e; font-weight: 600; }
+    .timeline { font-size: 0.8rem; color: #94a3b8; }
+    .badge { display: inline-block; background: #c8963e; color: #ffffff; padding: 5px 12px; border-radius: 15px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; width: fit-content; }
+    
+    .repair-banner { background: #1e293b; color: #f1f5f9; text-align: center; padding: 25px 20px; margin: 30px 0 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .repair-banner i { font-size: 2rem; color: #c8963e; }
+    .repair-banner strong { font-size: 1.3rem; }
+    
+    .reviews { background: #f8fafc; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+    .review-card { background: #ffffff; padding: 25px; border-radius: 15px; border-left: 4px solid #c8963e; box-shadow: 0 3px 15px rgba(0,0,0,0.05); }
+    .stars { color: #f59e0b; margin-bottom: 10px; font-size: 1.1rem; }
+    .review-text { font-style: italic; margin-bottom: 15px; color: #334155; line-height: 1.7; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 45px; height: 45px; border-radius: 50%; background: #c8963e; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .reviewer-name { font-weight: 600; color: #1e293b; }
+    .reviewer-location { font-size: 0.85rem; color: #64748b; }
+    
+    .contact { background: #ffffff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto; align-items: start; }
+    .contact-info p { margin: 15px 0; font-size: 1.1rem; color: #475569; }
+    .contact-info i { color: #c8963e; margin-right: 10px; width: 20px; }
+    .contact-info a { color: #475569; text-decoration: none; }
+    .contact-info a:hover { color: #c8963e; }
+    .social-icons { margin-top: 25px; display: flex; gap: 15px; }
+    .social-icons a { width: 45px; height: 45px; border-radius: 50%; background: #1e293b; color: #ffffff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.2rem; transition: all 0.3s; }
+    .social-icons a:hover { background: #c8963e; transform: translateY(-3px); }
+    
+    form { background: #f8fafc; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); }
+    form h3 { color: #1e293b; margin-bottom: 20px; }
+    input, textarea, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; color: #475569; }
+    textarea { resize: vertical; }
+    form button { width: 100%; padding: 14px; background: #c8963e; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1.1rem; transition: all 0.3s; }
+    form button:hover { background: #b8862d; }
+    
+    .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; color: #ffffff; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 20px rgba(37,211,102,0.3); z-index: 999; display: flex; align-items: center; gap: 8px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+    .whatsapp-float:hover { transform: scale(1.05); }
+    
+    footer { background: #1e293b; color: #f1f5f9; text-align: center; padding: 30px 20px; }
+    footer p { opacity: 0.9; }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats { gap: 25px; }
+      .nav-menu { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <span><i class="fas fa-map-marker-alt"></i> Ruaka, Nairobi, Kenya</span>
+      <span><i class="fas fa-clock"></i> Mon-Sat: 8AM-9PM</span>
+      <span><i class="fas fa-truck"></i> Free Delivery in Nairobi</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-wrapper">
+      <div class="logo">
+        <h1>RUAKA <span>FURNITURE & INTERIORS</span></h1>
+        <p>Handcrafted From Scratch in Ruaka</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#sofas">Sofas</a></li>
+        <li><a href="#wardrobes">Wardrobes</a></li>
+        <li><a href="#kitchen">Kitchen</a></li>
+        <li><a href="#beds">Beds</a></li>
+        <li><a href="#curtains">Curtains & Blinds</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:+254705251180" class="phone-btn"><i class="fas fa-phone"></i> +254 705 251180</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <h1>Handcrafted Furniture Made From Scratch</h1>
+    <p>Custom designs, premium materials, lifetime craftsmanship. Curtains, blinds & imported seat repairs also available.</p>
+    <a href="#dining" class="btn">View Collections</a>
+  </section>
+
+  <section class="about section-padding">
+    <div class="container">
+      <h2>Your Trusted Furniture Partner</h2>
+      <p class="subtitle">Handcrafting quality furniture from scratch since 2015</p>
+      <p>At Ruaka Furniture & Interiors, we source raw timber and craft every piece in our Ruaka workshop. We also specialize in curtains, office blinds, and expert repair of imported seats.</p>
+      <div class="stats">
+        <div class="stat-item"><span class="stat-number">9+</span><span class="stat-label">Years Crafting</span></div>
+        <div class="stat-item"><span class="stat-number">5000+</span><span class="stat-label">Pieces Made</span></div>
+        <div class="stat-item"><span class="stat-number">3000+</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-item"><span class="stat-number">15+</span><span class="stat-label">Skilled Artisans</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINING TABLES -->
+  <section id="dining" class="category-section">
+    <div class="container">
+      <div class="category-header"><i class="fas fa-utensils"></i><h2>Custom Dining Tables</h2><p>Solid wood dining tables from raw timber to your home</p></div>
+      <div class="product-grid">
+        <div class="product-card"><div class="product-image-container">
+            <img src="https://images.pexels.com/photos/10115005/pexels-photo-10115005.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mahogany table"><br><br>
+            <img src="https://images.pexels.com/photos/32543097/pexels-photo-32543097.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mahogany table"><br><br>
+            <img src="https://images.pexels.com/photos/25916372/pexels-photo-25916372.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mahogany table"><br><br>
+        </div><div class="product-details"><span class="badge">Most Popular</span><h3> Mahogany Tables</h3><p class="description">Classic rectangular & round  design with elegant tapered legs.</p><div class="product-tags"><span class="tag">Mahogany</span><span class="tag"> tables</span></div><div class="product-meta"><span class="material">Solid Mahogany</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+            <img src="https://images.pexels.com/photos/29139848/pexels-photo-29139848.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Oak table"><br><br>
+            <img src="https://images.pexels.com/photos/10084452/pexels-photo-10084452.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Oak table"><br><br>
+            <img src="https://images.pexels.com/photos/28906451/pexels-photo-28906451.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Oak table"> <br><br>    
+           </div><div class="product-details"><span class="badge">Family Size</span><h3></h3> Oak Tables</h3><p class="description">Spacious oak table with cross-leg design.</p><div class="product-tags"><span class="tag">Oak</span><span class="tag">tables </span></div><div class="product-meta"><span class="material">Solid Oak</span><span class="timeline">3-4 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+            <img src="https://images.pexels.com/photos/19784334/pexels-photo-19784334.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Round table"><br><br>
+            <img src="https://images.pexels.com/photos/17508603/pexels-photo-17508603.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Round table"><br><br>
+            <img src="https://images.pexels.com/photos/12196309/pexels-photo-12196309.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Round table"><br><br>
+        </div><div class="product-details"><span class="badge">Elegant</span><h3>Round Mvule Table</h3><p class="description">Beautiful round table from single mvule slab.</p><div class="product-tags"><span class="tag">Mvule</span><span class="tag">6,4,2  seater</span></div><div class="product-meta"><span class="material">Solid Mvule</span><span class="timeline">1-2 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+            <img src="https://images.pexels.com/photos/10115000/pexels-photo-10115000.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Extendable"><br><br>
+            <img src="https://images.pexels.com/photos/36502346/pexels-photo-36502346.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Extendable"><br><br>
+            <img src="https://images.pexels.com/photos/4221404/pexels-photo-4221404.jpeg?auto=compress&cs=tinysrgb&w=800"   alt="Extendable"><br><br>
+        </div><div class="product-details"><span class="badge">Versatile</span><h3>Extendable Table 6-10</h3><p class="description">Butterfly leaf extends from 6 to 10 seats.</p><div class="product-tags"><span class="tag">Mahogany</span><span class="tag">Extendable</span></div><div class="product-meta"><span class="material">Solid Mahogany</span><span class="timeline">4-5 weeks</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOFAS -->
+  <section id="sofas" class="category-section">
+    <div class="container">
+      <div class="category-header"><i class="fas fa-couch"></i><h2>Custom Sofas & Sectionals</h2><p>Hardwood frames, premium upholstery</p></div>
+      <div class="product-grid">
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/7786775/pexels-photo-7786775.jpeg?auto=compress&cs=tinysrgb&w=800" alt="L-shape"><br><br>
+          <img src="https://images.pexels.com/photos/36681535/pexels-photo-36681535.jpeg?auto=compress&cs=tinysrgb&w=800" alt="l-shape"><br><br>
+          <img src="https://images.pexels.com/photos/12289394/pexels-photo-12289394.jpeg?auto=compress&cs=tinysrgb&w=800" alt="L-shape"><br><br>
+        </div><div class="product-details"><span class="badge">Bestseller</span><h3>L-Shape Sectional</h3><p class="description">High-density foam, fabric or leather.</p><div class="product-tags"><span class="tag">Hardwood</span><span class="tag">L-Shape</span></div><div class="product-meta"><span class="material">Custom Upholstery</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/6588592/pexels-photo-6588592.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chesterfield"><br><br>
+          <img src="https://images.pexels.com/photos/7018400/pexels-photo-7018400.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chesterfield"><br><br>
+          <img src="https://images.pexels.com/photos/8135275/pexels-photo-8135275.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Chesterfield"> <br><br>       </div><div class="product-details"><span class="badge">Classic</span><h3>3-Seater Chesterfield</h3><p class="description">Button-tufted, rolled arms, wooden legs.</p><div class="product-tags"><span class="tag">Velvet/Leather</span></div><div class="product-meta"><span class="material">Premium Fabric</span><span class="timeline">3-4 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/33349415/pexels-photo-33349415.jpeg?auto=compress&cs=tinysrgb&w=800" alt="U-shape"><br><br>
+          <img src="https://images.pexels.com/photos/12498613/pexels-photo-12498613.jpeg?auto=compress&cs=tinysrgb&w=800"  ALT="U-shape"><br><br>
+          <img src="https://images.pexels.com/photos/30211379/pexels-photo-30211379.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="U-shape"><br><br>        </div><div class="product-details"><span class="badge">Premium</span><h3>U-Shape Family Sofa</h3><p class="description">Seats 8+ with chaise lounge.</p><div class="product-tags"><span class="tag">U-Shape</span><span class="tag">8+ Seats</span></div><div class="product-meta"><span class="material">Premium Fabric</span><span class="timeline">4-5 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/10258625/pexels-photo-10258625.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Recliner"><br><br>
+          <img src="https://images.pexels.com/photos/5178066/pexels-photo-5178066.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Recliner"><br><br>
+          <img src="https://images.pexels.com/photos/7027801/pexels-photo-7027801.jpeg?uuto=compress&cs=tinyrgb&w=800"  alt="Recliner"><br><br>
+               </div><div class="product-details"><span class="badge">Comfort</span><h3>Recliner Sofa Set</h3><p class="description">Manual recliners, cup holders.</p><div class="product-tags"><span class="tag">Leather</span><span class="tag">5+2 Set</span></div><div class="product-meta"><span class="material">Leather Options</span><span class="timeline">3-4 weeks</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WARDROBES -->
+  <section id="wardrobes" class="category-section">
+    <div class="container">
+      <div class="category-header"><i class="fas fa-door-open"></i><h2>Custom Wardrobes</h2><p>Built to your exact room dimensions</p></div>
+      <div class="product-grid">
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://i.pinimg.com/736x/dd/fe/b1/ddfeb1d2b79a4a42e7ce4b6a1a067039.jpg?auto=compress&cs=tinysrgb&w=800" alt="Sliding"><br><br>
+          <img src="https://images.pexels.com/photos/32331030/pexels-photo-32331030.png?auto=compress&cs=tinysrgb&w=800" alt="Sliding"><br><br>
+          <img src="https://images.pexels.com/photos/7533928/pexels-photo-7533928.jpeg?auto=compress&cs=tinysrgb7w=800"  alt="Sliding"><br><br>
+        </div><div class="product-details"><span class="badge">Space Saver</span><h3>Sliding Door Wardrobe</h3><p class="description">Mirrored doors, internal drawers.</p><div class="product-tags"><span class="tag">Sliding</span><span class="tag">Mirrored</span></div><div class="product-meta"><span class="material">Marine Plywood</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/37797447/pexels-photo-37797447.png?auto=compress&cs=tinysrgb&w=800" alt="Walk-in"><br><br>
+          <img src="https://images.pexels.com/photos/7166555/pexels-photo-7166555.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Walk-in"><br><br>
+          <img src="https://images.pexels.com/photos/11701120/pexels-photo-11701120.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Wal-in"><br><br>
+                </div><div class="product-details"><span class="badge">Luxury</span><h3>Walk-in Closet</h3><p class="description">Open shelving, LED lighting.</p><div class="product-tags"><span class="tag">Walk-in</span><span class="tag">LED</span></div><div class="product-meta"><span class="material">Solid Wood + Ply</span><span class="timeline">3-4 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/8650106/pexels-photo-8650106.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hinged"><br><br>
+          <img src="https://images.pexels.com/photos/6980733/pexels-photo-6980733.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hinged"><br><br>
+          <img src="https://images.pexels.com/photos/7587809/pexels-photo-7587809.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Hinged"><br><br>
+        </div><div class="product-details"><span class="badge">Traditional</span><h3>4-Door Hinged Wardrobe</h3><p class="description">Brass handles, tie racks.</p><div class="product-tags"><span class="tag">Mahogany</span><span class="tag">4-Door</span></div><div class="product-meta"><span class="material">Mahogany/Mvule</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/6782348/pexels-photo-6782348.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Corner"><br><br>
+          <img src="https://i.pinimg.com/736x/11/39/a2/1139a23fb987acc4be986f8a6e0bbedf.jpg?auto=compress&cs=tinysrgb&w=800" alt="Corner"><br><br>
+          <img src="https://i.pinimg.com/736x/1c/ed/a5/1ceda5a0a987d1747a7085b1b177fef3.jpg?auto=compress&cs=tinysrgb&w=800" alt="Corner"><br><br>s
+        </div><div class="product-details"><span class="badge">Smart</span><h3>Corner Wardrobe</h3><p class="description">Rotating shoe rack, pull-out mirror.</p><div class="product-tags"><span class="tag">Corner</span><span class="tag">Space-Saving</span></div><div class="product-meta"><span class="material">MDF + Plywood</span><span class="timeline">2-3 weeks</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KITCHEN -->
+  <section id="kitchen" class="category-section">
+    <div class="container">
+      <div class="category-header"><i class="fas fa-kitchen-set"></i><h2>Custom Kitchen Cabinets</h2><p>Marine plywood, granite tops, soft-close</p></div>
+      <div class="product-grid">
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/7031759/pexels-photo-7031759.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kitchen set"><br><br>
+          <img src="https://images.pexels.com/photos/19878509/pexels-photo-19878509.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kitchen set"><br><br>
+          <img src="https://images.pexels.com/photos/7167061/pexels-photo-7167061.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Kitchen set"><br><br>
+        </div><div class="product-details"><span class="badge">Complete</span><h3>Full Kitchen Set</h3><p class="description">L-shaped with soft-close drawers.</p><div class="product-tags"><span class="tag">Granite Top</span></div><div class="product-meta"><span class="material">Marine Plywood</span><span class="timeline">3-4 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/10670947/pexels-photo-10670947.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Island"><br><br>
+          <img src="https://images.pexels.com/photos/4030908/pexels-photo-4030908.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Island"><br><br>
+          <img src="https://images.pexels.com/photos/7587864/pexels-photo-7587864.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Island"><br><br>
+        </div><div class="product-details"><span class="badge">Premium</span><h3>Kitchen Island</h3><p class="description">Breakfast bar, wine rack.</p><div class="product-tags"><span class="tag">Island</span><span class="tag">Granite</span></div><div class="product-meta"><span class="material">Solid Wood + Granite</span><span class="timeline">3-5 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/5556180/pexels-photo-5556180.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pantry"><br><br>
+          <img src="https://i.pinimg.com/736x/8a/9e/2d/8a9e2d453fb5025aa6d9f0a77d9ac9f6.jpg?auto=compress&cs=tinysrgb&w=800" alt="Pantry"><br><br>
+          <img src="https://i.pinimg.com/736x/7f/e4/40/7fe440f2727b850738dd9c0921892045.jpg?auto=compress&cs=tinysrgb&w=800" alt="Patry"><br><br>
+        </div><div class="product-details"><span class="badge">Storage</span><h3>Pull-Out Pantry</h3><p class="description">Spice racks, vertical storage.</p><div class="product-tags"><span class="tag">Pull-Out</span></div><div class="product-meta"><span class="material">Marine Plywood</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://i.pinimg.com/736x/69/25/89/69258974235312355b00db524acbac37.jpg?auto=compress&cs=tinysrgb&w=800" alt="Corner"><br><br>
+          <img src="https://i.pinimg.com/736x/0f/d5/b8/0fd5b896977f991e12dbf72ffce1939d.jpg?auto=compress&cs=tinysrgb&w=800" alt="Corner"><br><br>
+          <img src="https://i.pinimg.com/736x/d2/39/b0/d239b072d578da5a5918c9a532e13d9d.jpg?auto=compress&cs=tinyrgb&w=800"  alt="Corner"><br><br>
+        </div><div class="product-details"><span class="badge">Smart</span><h3>Corner Carousel</h3><p class="description">360° rotating shelves.</p><div class="product-tags"><span class="tag">Carousel</span></div><div class="product-meta"><span class="material">Plywood + Metal</span><span class="timeline">2-3 weeks</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEDS -->
+  <section id="beds" class="category-section">
+    <div class="container">
+      <div class="category-header"><i class="fas fa-bed"></i><h2>Custom Beds</h2><p>Solid wood frames with storage options</p></div>
+      <div class="product-grid">
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/6876822/pexels-photo-6876822.jpeg?auto=compress&cs=tinysrgb&w=800" alt="King bed"><br><br>
+          <img src="https://i.pinimg.com/1200x/f3/df/21/f3df216030661b707e493b8b75eb365d.jpg?=compress&cs=tinysrgb&w=800" alt="King bed"><br><br>
+          <img src="https://i.pinimg.com/1200x/56/e3/54/56e3546ab6959df66a39d340426deda5.jpg?=compress&cs=tinysrgb&w=800" alt="King bed"><br><br>
+        </div><div class="product-details"><span class="badge">Luxury</span><h3>King Platform Bed</h3><p class="description">Upholstered headboard, slatted base.</p><div class="product-tags"><span class="tag">King</span><span class="tag">Platform</span></div><div class="product-meta"><span class="material">Solid Mahogany</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/9646748/pexels-photo-9646748.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Storage bed"><br><br>
+          <img src="https://i.pinimg.com/736x/74/b8/8a/74b88ac6afdabe780e68c289fc5a16db.jpg?auto=compress&cs=tinysgb&w=800" alt="Storage bed"><br><br>
+          <img src="https://i.pinimg.com/1200x/fd/89/92/fd8992e60fed7d648867731642e6d033.jpg?auto=compress&cs=tinysrgb&w=800" alt="Storage bed"><br><br>
+        </div><div class="product-details"><span class="badge">Practical</span><h3>Storage Bed</h3><p class="description">4 large drawers, gas-lift.</p><div class="product-tags"><span class="tag">Queen</span><span class="tag">Drawers</span></div><div class="product-meta"><span class="material">Mvule Wood</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://i.pinimg.com/736x/ce/dd/39/cedd39c7b3365133f23192aa96800508.jpg?auto=compress&cs=tinysrgb&w=800" alt="Bunk bed"><br><br>
+          <img src="https://i.pinimg.com/736x/d7/16/ec/d716ec1b888697cddcbcd4a4a9c2a4b5.jpg?auto=compress&cs=tinysrgb&w=800" alt="Bunk bed"><br><br>
+          <img src="https://i.pinimg.com/736x/85/62/08/8562080f1fd51f75fa011db07760b7a7.jpg?auto=compress&cs=tinysrgb&w=800"  at="Bunk bed"><br><br>
+
+        </div><div class="product-details"><span class="badge">Kids</span><h3>Bunk Bed with Desk</h3><p class="description">Study desk, bookshelf, safety ladder.</p><div class="product-tags"><span class="tag">Bunk</span><span class="tag">Desk</span></div><div class="product-meta"><span class="material">Solid Pine</span><span class="timeline">2-3 weeks</span></div></div></div>
+        <div class="product-card"><div class="product-image-container">
+          <img src="https://images.pexels.com/photos/4682148/pexels-photo-4682148.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sleigh bed"><br><br>
+          <img src="https://i.pinimg.com/736x/8a/60/d2/8a60d22df6a444fb0bbb18182a2e2bb8.jpg?auto=compress&cs=tinysrgb&w=800" alt="Sleigh bed"><br><br>
+          <img src="https://i.pinimg.com/1200x/3e/5c/68/3e5c685261d3be340cfdfb7a9bd5ee8d.jpg?auto=compress&cs=tinysrgb&w=800" alt="Sleigh bed"><br><br>
+        </div><div class="product-details"><span class="badge">Classic</span><h3>Sleigh Bed</h3><p class="description">Curved headboard, mahogany finish.</p><div class="product-tags"><span class="tag">King/Queen</span></div><div class="product-meta"><span class="material">Mahogany/Oak</span><span class="timeline">3-4 weeks</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURTAINS & OFFICE BLINDS -->
+  <section id="curtains" class="category-section">
+    <div class="container">
+      <div class="category-header">
+        <i class="fas fa-roller-shade"></i>
+        <h2>Curtains & Office Blinds</h2>
+        <p>Custom window treatments – from elegant drapes to modern office blinds</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="https://images.pexels.com/photos/7546217/pexels-photo-7546217.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Curtains installation"><br><br>
+             <img src="https://images.pexels.com/photos/12787275/pexels-photo-12787275.jpeg?auto=compress&cs=tinysrgb&w=800"alt="Curtain installation"><br><br>
+          <img src="https://images.pexels.com/photos/7587750/pexels-photo-7587750.jpeg?auto=compress&cs=tinysrgb&w=800"alt="Curatins installation"><br><br></div>
+          <div class="product-details">
+            <span class="badge">Premium Fabric</span>
+            <h3>Custom Made Curtains</h3>
+            <p class="description">Floor-to-ceiling drapes, blackout lining, pinch pleat or eyelet styles. Wide fabric selection.</p>
+            <div class="product-tags"><span class="tag">Blackout</span><span class="tag">Eyelet</span><span class="tag">Custom Size</span></div>
+            <div class="product-meta"><span class="material">Velvet/Linen/Polyester</span><span class="timeline">1-2 weeks</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="https://images.pexels.com/photos/12549540/pexels-photo-12549540.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vertical blinds office"><br><br>
+              <img src="https://images.pexels.com/photos/19053208/pexels-photo-19053208.jpeg?auto=compress&cs=tinysrg&w=800" alt="Vertical blinds office"><br><br>
+          <img src="https://images.pexels.com/photos/14620919/pexels-photo-14620919.jpeg?auto=compress7cs=tinysrg&w=800" alt ="Vertical blinds office"><br><br></div>
+          <div class="product-details">
+            <span class="badge">Office Essential</span>
+            <h3>Vertical Office Blinds</h3>
+            <p class="description">Durable vertical blinds for large windows. Light control, easy maintenance, professional look.</p>
+            <div class="product-tags"><span class="tag">Vertical</span><span class="tag">Office</span><span class="tag">Light Control</span></div>
+            <div class="product-meta"><span class="material">PVC/Fabric Vanes</span><span class="timeline">1-2 weeks</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="https://images.pexels.com/photos/10621902/pexels-photo-10621902.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Roller blinds"><br><br>
+            <img src="https://images.pexels.com/photos/24182748/pexels-photo-24182748.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Roller blinds"><br><br>
+          <img src="https://images.pexels.com/photos/7614530/pexels-photo-7614530.jpeg?>auto=compress&cs=tinysrgb&w=800" alt="Roller blinds"><br><br>
+          </div>
+          <div class="product-details">
+            <span class="badge">Modern</span>
+            <h3>Roller Blinds</h3>
+            <p class="description">Sleek roller blinds with chain or motorized operation. Sunscreen, blackout or waterproof options.</p>
+            <div class="product-tags"><span class="tag">Roller</span><span class="tag">Motorized</span><span class="tag">Sunscreen</span></div>
+            <div class="product-meta"><span class="material">Polyester/Sunscreen</span><span class="timeline">1 weeks</span></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="https://images.pexels.com/photos/34891835/pexels-photo-34891835.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Venetian blinds"><br><br>
+            <img src="https://images.pexels.com/photos/34538313/pexels-photo-34538313.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Venetian blinds"><br><br>
+          <img src="https://images.pexels.com/photos/11149437/pexels-photo-11149437.jpeg?auto=compress&cs=tinysrgb&w=800"  alt="Venetian blinds"><br><br>
+          </div>
+          <div class="product-details">
+            <span class="badge">Classic</span>
+            <h3>Venetian / Wood Blinds</h3>
+            <p class="description">Aluminum or basswood venetian blinds. Tilt control for precise light and privacy.</p>
+            <div class="product-tags"><span class="tag">Venetian</span><span class="tag">Wood Look</span><span class="tag">Aluminum</span></div>
+            <div class="product-meta"><span class="material">Aluminum/Basswood</span><span class="timeline">1-2 weeks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="repair-banner">
+        <i class="fas fa-tools"></i>
+        <div><strong>🔧 We Also Repair Imported Seats</strong><br>Office chairs, recliners, executive leather seats – we fix mechanisms, upholstery & gas lifts.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews section-padding">
+    <h2>What Our Customers Say</h2>
+    <p class="subtitle">Trusted by thousands across Kenya</p>
+    <div class="reviews-grid" id="reviews-container"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact section-padding">
+    <h2>Get In Touch</h2>
+    <p class="subtitle">Visit our workshop in Ruaka – see your furniture being made</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><i class="fas fa-map-marker-alt"></i> <strong>Workshop & Showroom:</strong><br>Ruaka, Nairobi, Kenya</p>
+        <p><i class="fas fa-phone"></i> <strong>Phone/WhatsApp:</strong><br><a href="tel:+254705251180">+254 705 251180</a></p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong><br><a href="mailto:info@ruakafurniture&interiors..ke">info@ruakafurniture&interiors.co.ke</a></p>
+        <p><i class="fas fa-clock"></i> <strong>Working Hours:</strong><br>Mon-Sat: 8AM-9PM | Sun: 10AM-9PM</p>
+        <div class="social-icons">
+          <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <form id="contactForm">
+        <h3>Request a Custom Order</h3>
+        <select id="interest"><option value="">Select Furniture Type</option><option>Dining Table</option><option>Sofa</option><option>Wardrobe</option><option>Kitchen Cabinets</option><option>Bed</option><option>Curtains/Blinds</option><option>Seat Repair</option><option>Other</option></select>
+        <input type="text" id="name" placeholder="Your Full Name" required>
+        <input type="email" id="email" placeholder="Your Email Address" required>
+        <input type="tel" id="phone" placeholder="Your Phone Number">
+        <textarea id="message" rows="4" placeholder="Describe dimensions, material, style..." required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <h3 style="color:white; margin-bottom:10px;">RUAKA <span style="color:#c8963e;">FURNITURE & INTERIORS</span></h3>
+      <p>Handcrafted furniture | Curtains & Blinds | Imported Seat Repairs</p>
+      <p style="margin-top:10px; font-size:0.9rem;">©2025 Ruaka Furniture & Interiors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/254705251180?text=Hello%20Ruaka%20Furniture!%20I'm%20interested%20in%20your%20services." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp fa-lg"></i> Chat With Us
+  </a>
+
+  <script>
+    const reviews = [
+      { name: "Jane Muthoni", location: "Nairobi, Kenya", initials: "JM", stars: 5, text: "Custom mahogany dining table made exactly as I wanted. Curtains installation was also perfect!" },
+      { name: "David Ochieng", location: "Kisumu, Kenya", initials: "DO", stars: 5, text: "They repaired my imported recliner seat – good as new. Also did office blinds for our startup." },
+      { name: "Sarah Wanjiku", location: "Mombasa, Kenya", initials: "SW", stars: 5, text: "Kitchen cabinets and roller blinds transformed my house. Professional team, highly recommended." },
+      { name: "Grace Akinyi", location: "Eldoret, Kenya", initials: "GA", stars: 4, text: "Bunk bed with study desk for my kids, plus blackout curtains. Quality craftsmanship." }
+    ];
+    document.getElementById('reviews-container').innerHTML = reviews.map(r => 
+      `<div class="review-card"><div class="stars">${'★'.repeat(r.stars)}</div><p class="review-text">"${r.text}"</p><div class="reviewer"><div class="avatar">${r.initials}</div><div><div class="reviewer-name">${r.name}</div><div class="reviewer-location"><i class="fas fa-map-marker-alt"></i> ${r.location}</div></div></div></div>`
+    ).join('');
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`Thank you ${name}! Our team will contact you within 24 hours. WhatsApp: +254 705 251180`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
